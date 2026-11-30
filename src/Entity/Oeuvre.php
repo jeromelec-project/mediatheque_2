@@ -43,7 +43,7 @@ class Oeuvre
     /**
      * @var Collection<int, Exemplaire>
      */
-    #[ORM\OneToMany(targetEntity: Exemplaire::class, mappedBy: 'oeuvre')]
+    #[ORM\OneToMany(targetEntity: Exemplaire::class, mappedBy: 'oeuvre', cascade: ['remove'])]
     private Collection $exemplaire;
 
     public function __construct()

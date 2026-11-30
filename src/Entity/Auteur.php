@@ -21,6 +21,8 @@ class Auteur
     #[ORM\Column(length: 100, nullable: false)]
     private ?string $prenom = null;
 
+    
+
     /**
      * @var Collection<int, Oeuvre>
      */
@@ -30,6 +32,11 @@ class Auteur
     public function __construct()
     {
         $this->oeuvres = new ArrayCollection();
+    }
+
+     public function __toString():string
+    {
+        return ($this->nom ?? '') . ' ' . ($this->prenom ?? '');
     }
 
     public function getId(): ?int

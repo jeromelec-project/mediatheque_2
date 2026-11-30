@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recherche{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_oeuvre') }}">Consulter le catalogue</a>
+
+    <form action="{{ path('oeuvre_recherche') }}" method="GET">
+        <input type="text" name="titre" placeholder="Titre de l'oeuvre" value="{{ titre }}">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <!-- afficher la liste des oeuvres -->
+    {% if oeuvres is empty %}
+        <p>Aucune oeuvre trouvée</p>
+    {% else %}
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Date de sortie</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for oeuvre in oeuvres %}
+                    <tr>
+                        <td>{{ oeuvre.titre }}</td>
+                        <td>{{ oeuvre.dateSortie | date('d/m/Y H:i:s') }}</td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+{% endblock %}

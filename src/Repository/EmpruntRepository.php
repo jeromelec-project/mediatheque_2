@@ -16,6 +16,19 @@ class EmpruntRepository extends ServiceEntityRepository
         parent::__construct($registry, Emprunt::class);
     }
 
+
+    public function rechercheParUtilisateurEtOeuvre($utilisateur, $oeuvre): ?Emprunt
+    {
+        return $this->createQueryBuilder('e')
+            ->join('e.exemplaire', 'ex')
+            ->andWhere('e.utilisateur = :utilisateur')
+            ->andWhere('ex.oeuvre = :oeuvre')
+            ->setParameter('utilisateur', $utilisateur)
+            ->setParameter('oeuvre', $oeuvre)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
 //    /**
 //     * @return Emprunt[] Returns an array of Emprunt objects
 //     */
